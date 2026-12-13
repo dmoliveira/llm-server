@@ -11,6 +11,9 @@ permissions:
 jobs:
   check:
     runs-on: macos-latest
+    env:
+      # The locked MLX build has no CPython 3.15 wheel.
+      UV_PYTHON: "3.13"
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
