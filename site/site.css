@@ -25,9 +25,13 @@ figure, article { margin: 0; border: 1px solid #335254; border-radius: 1.3rem; b
 figure { box-shadow: 0 30px 80px #02101088; }
 img { display: block; width: 100%; height: auto; }
 figcaption { padding: 1.5rem 1.5rem .5rem; font-size: .7rem; }
-dl { display: grid; grid-template-columns: 1fr auto; margin: 0 1.5rem 1rem; font: 1rem/2.6 ui-monospace, monospace; }
-dt::before { content: '◆'; color: #fcb86e; margin-right: .75em; }
-dd { color: #9cdccc; }
+#models:not([hidden]) { display: grid; gap: .5rem; padding: .4rem 1rem; }
+#models button { display: flex; justify-content: space-between; gap: .35rem; align-items: center; min-height: 46px; background: #112931; color: #e5eeef; border: 1px solid #395560; padding: .65rem .8rem; font: .94rem/1.5 ui-monospace,monospace; cursor: pointer; }
+#models [aria-pressed=true] { border-color: #81eac9; background: #163c3e; }
+#models [aria-pressed=true] strong::before { content: "✓ "; }
+#models span { color: #98e8d6; }
+.intro .endpoint { margin: .65rem 1.5rem 1.45rem; font-size: .88rem; color: #b8cdde; }
+.endpoint code { color: #ffca91; overflow-wrap: anywhere; }
 #start { padding-top: 2.5rem; border-top: 1px solid #355153; }
 h2 { font-size: clamp(2rem, 4vw, 3rem); margin: .4em 0 .8em; letter-spacing: -.05em; }
 article { padding: 1.25rem; margin-block: .85rem; }
@@ -38,6 +42,9 @@ pre { background: #081719; color: #d0efe8; margin: 0; padding: 1rem; border-radi
 article p { margin-bottom: 0; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .intro { padding-block: 1.65rem; }
+  .intro figure img { aspect-ratio: 2.8; object-fit: cover; }
+  .intro p { font-size: 1rem; margin-bottom: 1rem; }
   header { gap: .45rem; }
   nav { gap: 1rem; }
 }

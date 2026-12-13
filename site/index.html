@@ -27,10 +27,11 @@
       <figure>
         <img src="llm-server.webp" alt="" width="960" height="480">
         <figcaption>Example configuration · 127.0.0.1</figcaption>
-        <dl>
-          <dt>qwen3-8b</dt><dd>:8080</dd>
-          <dt>gemma3-12b</dt><dd>:8081</dd>
-        </dl>
+      <div id="models" role="group" aria-label="Choose a quick-start model" hidden>
+        <button data-service="qwen" data-port="8080" aria-pressed="true"><strong>qwen3-8b</strong><span>:8080</span></button>
+        <button data-service="gemma" data-port="8081" aria-pressed="false"><strong>gemma3-12b</strong><span>:8081</span></button>
+      </div>
+      <p class="endpoint">Client URL<br><code aria-live="polite">http://127.0.0.1:8080/v1</code></p>
       </figure>
     </section>
     <section id="start">
@@ -43,8 +44,8 @@ cd llm-server
 make install
 make install-mlx</code></pre>
       </article>
-      <article>
-        <h3>02 &nbsp; Start Qwen</h3>
+    <article id="launch">
+      <h3>02 &nbsp; Start Qwen</h3>
         <pre><code>make start MODEL=qwen3-8b SERVICE=qwen MODEL_PORT=8080
 make status</code></pre>
         <p>Point your OpenAI-compatible client at <code>http://127.0.0.1:8080/v1</code>.</p>
@@ -52,11 +53,27 @@ make status</code></pre>
       <article>
         <h3>03 &nbsp; Open the dashboard</h3>
         <pre><code>make serve</code></pre>
-        <p>Visit <code>http://127.0.0.1:8787</code> on your Mac. Use <code>make stop SERVICE=qwen</code> to stop the model.</p>
+      <p>Visit <code>http://127.0.0.1:8787</code> on your Mac. Use <code id="stop">make stop SERVICE=qwen</code> to stop the model.</p>
       </article>
     </section>
   </main>
-  <script>
+<script>
+  const models = document.querySelector('#models');
+  const launch = document.querySelector('#launch');
+  for (const choice of models.children) {
+    choice.onclick = () => {
+      const {service, port} = choice.dataset;
+      const model = choice.querySelector('strong').textContent;
+      for (const button of models.children) button.setAttribute('aria-pressed', String(button === choice));
+      launch.querySelector('h3').firstChild.textContent = `02   Start ${service === 'qwen' ? 'Qwen' : 'Gemma'}`;
+      launch.querySelector('pre code').textContent = `make start MODEL=${model} SERVICE=${service} MODEL_PORT=${port}\nmake status`;
+      document.querySelectorAll('.endpoint code,#launch p code').forEach(el => el.textContent = `http://127.0.0.1:${port}/v1`);
+      document.querySelector('#stop').textContent = `make stop SERVICE=${service}`;
+      const copy = launch.querySelector('button');
+      if (copy) copy.textContent = 'Copy';
+    };
+  }
+  models.hidden = false;
     if (navigator.clipboard) {
       for (const block of document.querySelectorAll("pre")) {
         const button = document.createElement("button");
