@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLM Server — Run MLX models locally on Apple Silicon</title>
+  <meta name="description" content="Start and monitor local MLX language models on your Mac. See installation commands, model aliases and a two-server example.">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span aria-hidden="true">⌁</span> LLM Server</a>
+    <nav aria-label="Resources">
+      <a href="https://github.com/dmoliveira/llm-server/blob/main/docs/operations.md">Operations</a>
+      <a href="https://github.com/dmoliveira/llm-server">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <small>Apple Silicon &nbsp; / &nbsp; MLX-LM</small>
+        <h1>Your models.<br><em>Your Mac.</em></h1>
+        <p>Run multiple language models on localhost. Give each one a name and a port, then check their health and logs from one dashboard.</p>
+        <a class="primary" href="#start">Set up locally ↓</a>
+        <a href="https://github.com/dmoliveira/llm-server#-command-map">Command map</a>
+      </div>
+      <figure>
+        <img src="llm-server.webp" alt="" width="960" height="480">
+        <figcaption>Example configuration · 127.0.0.1</figcaption>
+        <dl>
+          <dt>qwen3-8b</dt><dd>:8080</dd>
+          <dt>gemma3-12b</dt><dd>:8081</dd>
+        </dl>
+      </figure>
+    </section>
+    <section id="start">
+      <small>Quick start &nbsp; / &nbsp; Python 3.11+</small>
+      <h2>From clone to first model</h2>
+      <article>
+        <h3>01 &nbsp; Install the tools</h3>
+        <pre><code>git clone https://github.com/dmoliveira/llm-server.git
+cd llm-server
+make install
+make install-mlx</code></pre>
+      </article>
+      <article>
+        <h3>02 &nbsp; Start Qwen</h3>
+        <pre><code>make start MODEL=qwen3-8b SERVICE=qwen MODEL_PORT=8080
+make status</code></pre>
+        <p>Point your OpenAI-compatible client at <code>http://127.0.0.1:8080/v1</code>.</p>
+      </article>
+      <article>
+        <h3>03 &nbsp; Open the dashboard</h3>
+        <pre><code>make serve</code></pre>
+        <p>Visit <code>http://127.0.0.1:8787</code> on your Mac. Use <code>make stop SERVICE=qwen</code> to stop the model.</p>
+      </article>
+    </section>
+  </main>
+  <script>
+    if (navigator.clipboard) {
+      for (const block of document.querySelectorAll("pre")) {
+        const button = document.createElement("button");
+        button.textContent = "Copy";
+        button.setAttribute("aria-live", "polite");
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(block.textContent);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Select manually";
+          }
+          setTimeout(() => { button.textContent = "Copy"; }, 2400);
+        });
+        block.previousElementSibling.append(button);
+      }
+    }
+  </script>
+</body>
+</html>
